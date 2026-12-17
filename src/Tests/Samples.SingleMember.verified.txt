@@ -16026,7 +16026,7 @@
       PathName: blank,
       Port: ,
       Protocol: about:,
-      Search: 
+      Search:
     },
     DocumentUri: about:blank,
     DocumentUrl: {
@@ -16079,7 +16079,7 @@
         PathName: blank,
         Port: ,
         Protocol: about:,
-        Search: 
+        Search:
       },
       IsClosed: false
     },
