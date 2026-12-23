@@ -50,7 +50,7 @@ public class Samples
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAttributes("id"));
+            .PrettyPrintHtml(_ => _.ScrubAttributes("id"));
     }
 
     #endregion
@@ -70,9 +70,10 @@ public class Samples
                    """;
         return Verify(html, "html")
             .PrettyPrintHtml(
-                nodes => nodes.ScrubAttributes(x =>
+                _ => _.ScrubAttributes(
+                    _ =>
                 {
-                    if (x.Name == "id")
+                    if (_.Name == "id")
                     {
                         return "new value";
                     }
@@ -103,7 +104,7 @@ public class Samples
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     #endregion
@@ -135,7 +136,7 @@ public class Samples
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubBrowserLink());
+            .PrettyPrintHtml(_ => _.ScrubBrowserLink());
     }
 
     #endregion

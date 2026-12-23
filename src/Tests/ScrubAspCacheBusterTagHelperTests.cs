@@ -15,7 +15,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -33,7 +33,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -48,7 +48,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -66,7 +66,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -84,7 +84,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -104,7 +104,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -119,7 +119,7 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 
     [Test]
@@ -143,6 +143,6 @@ public class ScrubAspCacheBusterTagHelperTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+            .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
     }
 }
