@@ -55,6 +55,8 @@ public static class VerifyAngleSharpDiffing
         VerifierSettings.RegisterStringComparer("html", Func);
         VerifierSettings.RegisterStringComparer("htm", Func);
         VerifierSettings.RegisterStringComparer("svg", Func);
+
+        VerifierSettings.AddExtraSettings(_ => _.Converters.Add(new NodeConverter()));
     }
 
     static CompareResult Compare(

@@ -1,0 +1,9 @@
+﻿{
+  fragment:
+<p>One</p>
+<p>Two</p>,
+  shadow:
+<p>One</p>
+<pre>a
+  b</pre>
+}

@@ -298,11 +298,61 @@ public static class HtmlPrettyPrint
         var document = Parse(source);
         action?.Invoke(document);
 
+        builder.Clear();
+        Format(builder, document, document.DescendantsAndSelf<IElement>());
+    }
+
+    /// <summary>
+    /// The html of a node that belongs to someone else. Formatting swaps out the content of
+    /// preformatted elements while it runs, so it is given a copy and the node is left as it was.
+    /// </summary>
+    internal static string Format(INode node)
+    {
+        if (node is IAttr attribute)
+        {
+            return AttributeFormatter.Format(attribute);
+        }
+
+        var clone = node.Clone();
+        var builder = new StringBuilder();
+        if (clone is IDocumentFragment)
+        {
+            // The formatter only breaks lines inside an element, so the children are given one to sit
+            // in. As when parsing a fragment, it is never itself written.
+            var context = clone.Owner!.CreateElement("div");
+            context.AppendChild(clone);
+            var children = context.ChildNodes;
+            Format(builder, children, children.DescendantsAndSelf<IElement>());
+        }
+        else
+        {
+            Format(builder, clone, clone.DescendantsAndSelf().OfType<IElement>());
+        }
+
+        // A doctype ends its own line
+        return builder
+            .ToString()
+            .TrimEnd('\n');
+    }
+
+    /// <summary>
+    /// An attribute writes nothing when formatted by itself, only as part of its element.
+    /// </summary>
+    class AttributeFormatter :
+        HtmlMarkupFormatter
+    {
+        public static string Format(IAttr attribute) =>
+            new AttributeFormatter()
+                .Attribute(attribute)
+                .Trim();
+    }
+
+    static void Format(StringBuilder builder, IMarkupFormattable markup, IEnumerable<IElement> elements)
+    {
         // Lifted out before formatting and put back after: the formatter indents the content of
         // every element it walks, which for these rewrites the content rather than the layout.
-        var preserved = Detach(document);
+        var preserved = Detach(elements);
 
-        builder.Clear();
         var formatter = new PrettyMarkupFormatter
         {
             Indentation = "  ",
@@ -310,7 +360,7 @@ public static class HtmlPrettyPrint
         };
         using (var writer = new StringWriter(builder))
         {
-            document.ToHtml(writer, formatter);
+            markup.ToHtml(writer, formatter);
         }
 
         TrimLeadingNewLine(builder);
@@ -342,10 +392,10 @@ public static class HtmlPrettyPrint
     /// stood for. The element keeps its place, so the document is laid out exactly as it would have
     /// been; only what is inside is held back, to go in again untouched.
     /// </summary>
-    static List<string> Detach(INodeList nodes)
+    static List<string> Detach(IEnumerable<IElement> elements)
     {
         var preserved = new List<string>();
-        foreach (var element in nodes.DescendantsAndSelf<IElement>())
+        foreach (var element in elements)
         {
             // The outermost of a nest is enough: its content is taken whole, inner ones included.
             if (!IsPreformatted(element) ||
@@ -362,8 +412,9 @@ public static class HtmlPrettyPrint
         return preserved;
     }
 
+    // Closed off with a letter, since otherwise placeholder 1 is also the start of placeholder 10
     static string Placeholder(int index) =>
-        $"{preformattedPlaceholder}{index}";
+        $"{preformattedPlaceholder}{index}End";
 
     static bool IsPreformatted(IElement element) =>
         preformatted.Contains(element.LocalName, StringComparer.OrdinalIgnoreCase);

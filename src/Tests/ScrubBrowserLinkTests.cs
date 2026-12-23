@@ -16,7 +16,7 @@ public class ScrubBrowserLinkTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubBrowserLink());
+            .PrettyPrintHtml(_ => _.ScrubBrowserLink());
     }
 
     [Test]
@@ -42,7 +42,7 @@ public class ScrubBrowserLinkTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubBrowserLink());
+            .PrettyPrintHtml(_ => _.ScrubBrowserLink());
     }
 
     [Test]
@@ -66,6 +66,6 @@ public class ScrubBrowserLinkTests
                    </html>
                    """;
         return Verify(html, "html")
-            .PrettyPrintHtml(nodes => nodes.ScrubBrowserLink());
+            .PrettyPrintHtml(_ => _.ScrubBrowserLink());
     }
 }

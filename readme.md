@@ -90,7 +90,7 @@ public Task Sample()
     return Verify(html, "html");
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L195-L213' title='Snippet source file'>snippet source</a> | <a href='#snippet-Sample' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L196-L214' title='Snippet source file'>snippet source</a> | <a href='#snippet-Sample' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Note that the input html differs from the verified html, but not in a semantically significant way. Hence this test will pass.
@@ -138,7 +138,7 @@ settings.AngleSharpDiffingSettings(
         options.AddFilter(SpanFilter);
     });
 ```
-<sup><a href='/src/Tests/Samples.cs#L243-L265' title='Snippet source file'>snippet source</a> | <a href='#snippet-CustomOptions' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L244-L266' title='Snippet source file'>snippet source</a> | <a href='#snippet-CustomOptions' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -166,7 +166,7 @@ VerifyAngleSharpDiffing.Initialize(
         options.AddFilter(SpanFilter);
     });
 ```
-<sup><a href='/src/Tests/Samples.cs#L281-L301' title='Snippet source file'>snippet source</a> | <a href='#snippet-CustomOptionsGlobal' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L282-L302' title='Snippet source file'>snippet source</a> | <a href='#snippet-CustomOptionsGlobal' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -218,10 +218,64 @@ public Task SvgSample()
     return Verify(svg, "svg");
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L215-L238' title='Snippet source file'>snippet source</a> | <a href='#snippet-SvgSample' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L216-L239' title='Snippet source file'>snippet source</a> | <a href='#snippet-SvgSample' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Note that the input svg differs from the verified svg, but not in a semantically significant way. Hence this test will pass.
+
+
+## Verify nodes
+
+AngleSharp nodes, for example a document, an element, or an attribute, are written as html.
+
+<!-- snippet: SingleMember -->
+<a id='snippet-SingleMember'></a>
+```cs
+[Test]
+public Task SingleMember()
+{
+    var parser = new HtmlParser();
+    var html =
+        """
+        <!DOCTYPE html>
+        <html>
+          <body>
+            <h1>My First Heading</h1>
+            <p>My first paragraph.</p>
+          </body>
+        </html>
+        """;
+    return Verify(
+        new
+        {
+            HtmlProperty = parser.ParseDocument(html)
+        });
+}
+```
+<sup><a href='/src/Tests/Samples.cs#L171-L194' title='Snippet source file'>snippet source</a> | <a href='#snippet-SingleMember' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+Results in:
+
+<!-- snippet: Samples.SingleMember.verified.txt -->
+<a id='snippet-Samples.SingleMember.verified.txt'></a>
+```txt
+{
+  HtmlProperty:
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <h1>My First Heading</h1>
+    <p>My first paragraph.</p>
+  </body>
+</html>
+}
+```
+<sup><a href='/src/Tests/Samples.SingleMember.verified.txt#L1-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.SingleMember.verified.txt' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+To verify a property that is not part of the html, pass that property instead of the node. For example `Verify(new {element.IsHidden})`.
 
 
 ## Pretty Print
@@ -296,7 +350,7 @@ public Task PrettyPrintHtmlWithNodeManipulation()
             });
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L143-L168' title='Snippet source file'>snippet source</a> | <a href='#snippet-PrettyPrintHtmlWithNodeManipulation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L144-L169' title='Snippet source file'>snippet source</a> | <a href='#snippet-PrettyPrintHtmlWithNodeManipulation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Results in 
@@ -380,7 +434,7 @@ public Task ScrubAttributes()
                </html>
                """;
     return Verify(html, "html")
-        .PrettyPrintHtml(nodes => nodes.ScrubAttributes("id"));
+        .PrettyPrintHtml(_ => _.ScrubAttributes("id"));
 }
 ```
 <sup><a href='/src/Tests/Samples.cs#L39-L56' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubAttributes' title='Start of snippet'>anchor</a></sup>
@@ -421,9 +475,10 @@ public Task ScrubAttributeWithNewValue()
                """;
     return Verify(html, "html")
         .PrettyPrintHtml(
-            nodes => nodes.ScrubAttributes(x =>
+            _ => _.ScrubAttributes(
+                _ =>
             {
-                if (x.Name == "id")
+                if (_.Name == "id")
                 {
                     return "new value";
                 }
@@ -432,7 +487,7 @@ public Task ScrubAttributeWithNewValue()
             }));
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L58-L84' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubAttributeWithNewValue' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L58-L85' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubAttributeWithNewValue' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Results in:
@@ -474,10 +529,10 @@ public Task ScrubAspCacheBusterTagHelper()
                </html>
                """;
     return Verify(html, "html")
-        .PrettyPrintHtml(nodes => nodes.ScrubAspCacheBusterTagHelper());
+        .PrettyPrintHtml(_ => _.ScrubAspCacheBusterTagHelper());
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L86-L109' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubAspCacheBusterTagHelper' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L87-L110' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubAspCacheBusterTagHelper' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Results in:
@@ -527,10 +582,10 @@ public Task ScrubBrowserLink()
                </html>
                """;
     return Verify(html, "html")
-        .PrettyPrintHtml(nodes => nodes.ScrubBrowserLink());
+        .PrettyPrintHtml(_ => _.ScrubBrowserLink());
 }
 ```
-<sup><a href='/src/Tests/Samples.cs#L111-L141' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubBrowserLink' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Samples.cs#L112-L142' title='Snippet source file'>snippet source</a> | <a href='#snippet-ScrubBrowserLink' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Results in:

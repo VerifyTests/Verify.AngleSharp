@@ -1,0 +1,10 @@
+﻿{
+  Comment: <!--note-->,
+  Text: One &lt; Two,
+  Doctype: <!DOCTYPE html>,
+  Attribute: title="x &amp; y",
+  Attributes: [
+    id="a",
+    title="x &amp; y"
+  ]
+}
