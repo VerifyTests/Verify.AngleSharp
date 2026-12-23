@@ -55,6 +55,9 @@ public static class VerifyAngleSharpDiffing
         VerifierSettings.RegisterStringComparer("html", Func);
         VerifierSettings.RegisterStringComparer("htm", Func);
         VerifierSettings.RegisterStringComparer("svg", Func);
+
+        // For an element, TagName is always the same as NodeName
+        VerifierSettings.IgnoreMember<IElement>(_ => _.TagName);
     }
 
     static CompareResult Compare(
