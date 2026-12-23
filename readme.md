@@ -224,6 +224,60 @@ public Task SvgSample()
 Note that the input svg differs from the verified svg, but not in a semantically significant way. Hence this test will pass.
 
 
+## Verify nodes
+
+AngleSharp nodes, for example a document, an element, or an attribute, are written as html.
+
+<!-- snippet: SingleMember -->
+<a id='snippet-SingleMember'></a>
+```cs
+[Test]
+public Task SingleMember()
+{
+    var parser = new HtmlParser();
+    var html =
+        """
+        <!DOCTYPE html>
+        <html>
+          <body>
+            <h1>My First Heading</h1>
+            <p>My first paragraph.</p>
+          </body>
+        </html>
+        """;
+    return Verify(
+        new
+        {
+            HtmlProperty = parser.ParseDocument(html)
+        });
+}
+```
+<sup><a href='/src/Tests/Samples.cs#L171-L194' title='Snippet source file'>snippet source</a> | <a href='#snippet-SingleMember' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+Results in:
+
+<!-- snippet: Samples.SingleMember.verified.txt -->
+<a id='snippet-Samples.SingleMember.verified.txt'></a>
+```txt
+{
+  HtmlProperty:
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <h1>My First Heading</h1>
+    <p>My first paragraph.</p>
+  </body>
+</html>
+}
+```
+<sup><a href='/src/Tests/Samples.SingleMember.verified.txt#L1-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.SingleMember.verified.txt' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+To verify a property that is not part of the html, pass that property instead of the node. For example `Verify(new {element.IsHidden})`.
+
+
 ## Pretty Print
 
 Html can be pretty printed.

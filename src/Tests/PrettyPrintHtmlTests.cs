@@ -53,6 +53,15 @@ public class PrettyPrintHtmlTests
             .PrettyPrintHtml();
     }
 
+    // More than ten, so that one placeholder number starts with another
+    [Test]
+    public Task PreservesManyPreformattedElements()
+    {
+        var html = string.Concat(Enumerable.Range(0, 12).Select(_ => $"<pre>line {_}\n  indented</pre>"));
+        return Verify(html, "html")
+            .PrettyPrintHtml();
+    }
+
     // Indenting the content of a pre rewrites what it says. The formatter is told to leave the
     // elements whose whitespace is significant alone, so the text survives the round trip.
     [Test]

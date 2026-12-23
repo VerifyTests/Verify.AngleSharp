@@ -1,0 +1,7 @@
+﻿{
+  Svg:
+<svg width="10">
+  <linearGradient id="g"></linearGradient>
+  <rect fill="red"></rect>
+</svg>
+}

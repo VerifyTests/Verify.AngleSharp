@@ -1,0 +1,14 @@
+﻿{
+  document:
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <div>
+      <pre>one
+    two</pre>
+      <template><p>x</p></template>
+    </div>
+  </body>
+</html>
+}
